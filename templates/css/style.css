@@ -1,0 +1,87 @@
+body {
+    font-family: Arial;
+    text-align: center;
+    /* bílý text po celém webu */
+    color: #ffffff;
+    /* tmavě modré pozadí jako výchozí */
+    background-color: #072250;
+}
+.tree-wrapper {
+    position: relative;
+    width: 500px;     /* velikost stromečku */
+    height: 700px;    /* DŮLEŽITÉ */
+    margin: auto;
+}
+
+.tree-wrapper img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+}
+
+.tree {
+    z-index: 1;
+}
+
+.layer {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 10;
+}
+
+/* Styl pro tlačítko odeslání (modré) */
+form button[type="submit"],
+button[type="submit"] {
+    background-color: #007bff; /* modrá */
+    color: #ffffff; /* bílý text */
+    border: none;
+    padding: 10px 16px;
+    border-radius: 6px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+form button[type="submit"]:hover,
+button[type="submit"]:hover {
+    background-color: #0069d9;
+}
+
+form button[type="submit"]:focus,
+button[type="submit"]:focus {
+    outline: 3px solid rgba(0,123,255,0.25);
+}
+
+/* Upravíme štítky a další prvky, aby byly čitelné na tmavém pozadí */
+label { color: inherit; }
+input[type="color"] { border: none; }
+/* Styl pro použité dekorace */
+.used-deco {
+    background-color: rgba(255, 255, 255, 0.2); /* Light background for contrast */
+    color: #ffcc00; /* Bright color for text */
+    padding: 10px; /* Padding for better spacing */
+    border-radius: 5px; /* Rounded corners */
+    font-weight: bold; /* Make text bold */
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

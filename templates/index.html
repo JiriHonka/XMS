@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h1>Vánoční stromeček 🎄</h1>
+
+<form method="get">
+
+    <label>
+        <input type="checkbox" name="candles" value="on"
+        {% if deco.candles %}checked{% endif %}>
+        Svíčky
+    </label><br>
+
+    <label>
+        <input type="checkbox" name="chain" value="on"
+        {% if deco.chain %}checked{% endif %}>
+        Řetěz
+    </label><br>
+
+    <label>
+        <input type="checkbox" name="balls" value="on"
+        {% if deco.balls %}checked{% endif %}>
+        Koule
+    </label><br><br>
+
+    <button type="submit">Použít ozdoby</button>
+</form>
+<hr>
+
+{% if deco.candles or deco.chain or deco.balls %}
+<div class="used-deco" aria-live="polite">
+    <strong>Použité ozdoby:</strong>
+    {% if deco.candles %}Svíčky{% if deco.chain or deco.balls %}, {% endif %}{% endif %}
+    {% if deco.chain %}Řetěz{% if deco.balls %}, {% endif %}{% endif %}
+    {% if deco.balls %}Koule{% endif %}
+</div>
+{% endif %}
+
+<hr>
+
+<div class="tree-wrapper">
+    <img src="{{ url_for('static', filename='img/tree.jpg') }}" class="tree">
+
+    {% if deco.candles %}
+        <img src="{{ url_for('static', filename='img/candles.png') }}" class="layer">
+    {% endif %}
+
+    {% if deco.chain %}
+        <img src="{{ url_for('static', filename='img/chain.png') }}" class="layer">
+    {% endif %}
+
+    {% if deco.balls %}
+        <img src="{{ url_for('static', filename='img/balls.png') }}" class="layer">
+    {% endif %}
+</div>
+
+{% endblock %}
